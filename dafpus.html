@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Pustaka | Pendidikan Memandu, Negara Ikut Maju</title>
+
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="favicon.ico?v=1">
+  <link rel="shortcut icon" href="favicon.ico?v=1">
+
+  <style>
+    .pustaka {
+      width: 90%;
+      max-width: 980px;
+      margin: 36px auto;
+    }
+
+    .pustaka > .header {
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .pustaka-daftar {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pustaka-daftar > li {
+      min-width: 0;
+      padding: 16px 20px;
+      border: 2px dashed #dbc38e;
+      border-radius: 14px;
+      background: rgb(35 53 82 / 92%);
+      color: #fff;
+      line-height: 1.65;
+      transition: background-color 0.25s ease, border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .pustaka-daftar > li:is(:hover, :focus-within) {
+      background-color: #2f4768;
+      border-color: #fff1b5;
+      box-shadow: 0 0 8px rgb(255 241 181 / 60%),
+                  0 0 22px rgb(255 221 133 / 40%);
+    }
+
+    .pustaka-daftar a {
+      display: block;
+      margin-top: 6px;
+      color: #c6e9ff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .pustaka-daftar a:is(:hover, :focus-visible) {
+      color: #fff1b5;
+    }
+
+    .pustaka-daftar a:focus-visible {
+      outline: 2px solid #fff1b5;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    body.halaman-pustaka > .footer-salju {
+      z-index: 0;
+    }
+
+    body.halaman-pustaka > .salju-layar {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.75;
+      background-image:
+        radial-gradient(circle at 20% 30%, #fff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 65% 55%, #e1efff 2px, transparent 3px),
+        radial-gradient(circle at 80% 15%, #fff 1px, transparent 2px);
+      background-size: 110px 120px, 160px 160px, 210px 200px;
+      animation: salju-seluruh-layar 9s linear infinite;
+    }
+
+    body.halaman-pustaka > .footer-salju::before {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .pustaka-daftar > li {
+        padding: 12px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pustaka-daftar > li {
+        transition: none;
+      }
+
+      body.halaman-pustaka > .salju-layar {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="tema-snoopy halaman-pustaka" id="top">
+  <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="background_utama.mp4" type="video/mp4">
+  </video>
+
+  <img src="Banner_TIk_Judul.png" alt="header" class="banner-image">
+
+  <ul class="navbar">
+    <li class="dropdown">
+      <a href="index.html">
+        <img src="Beranda (300 x 100 mm).png" alt="Beranda">
+      </a>
+      <ul class="Dropdown">
+        <li><a href="index.html#kampanye"><img src="Kampanye(300 x 100 mm).png" alt="Kampanye"></a></li>
+        <li><a href="index.html#sdgs"><img src="SDGs(300 x 100 mm).png" alt="SDGs"></a></li>
+        <li><a href="index.html#3-pilar-tujuan-sdgs"><img src="3pilarsdgs(300 x 100 mm).png" alt="3 Pilar Tujuan SDGs"></a></li>
+        <li><a href="index.html#17-tujuan-sdgs"><img src="17tujuansdgs(300 x 100 mm).png" alt="17 Tujuan SDGs"></a></li>
+        <li><a href="#ajakan"><img src="Ajakan(300 x 100 mm).png" alt="Ajakan"></a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="ips.html">
+        <img src="IPS (300 x 100 mm).png" alt="IPS">
+      </a>
+      <ul class="Dropdown">
+        <li><a href="ips.html#Penegrtian"><img src="pengertian (300 x 100 mm).png" alt="Pengertian"></a></li>
+        <li><a href="ips.html#Jenis"><img src="Jenis(300 x 100 mm).png" alt="Jenis"></a></li>
+        <li><a href="ips.html#3Ciri-CiriSDGs"><img src="3ciricirisdgs(300 x 100 mm).png" alt="3 Ciri-Ciri SDGs"></a></li>
+        <li><a href="ips.html#PengukuranKeberhasilan"><img src="Pengukurankeberhasilan(300 x 100 mm).png" alt="Pengukuran Keberhasilan"></a></li>
+        <li><a href="ips.html#Dampak"><img src="dampak(300 x 100 mm).png" alt="Dampak"></a></li>
+        <li><a href="ips.html#Poster&amp;Penegrtian"><img src="Poster&amp;pengertian(300 x 100 mm).png" alt="Poster dan Pengertian"></a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="PPKN.html">
+        <img src="PPKN(300 x 100 mm).png" alt="PPKN">
+      </a>
+      <ul class="Dropdown">
+        <li><a href="PPKN.html#Permasalahandisekitarkita"><img src="Permasalahan di sekitar kita (300 x 100 mm).png" alt="Permasalahan di Sekitar Kita"></a></li>
+        <li><a href="PPKN.html#keterkaitanSDGsdengankerjasama"><img src="Keterkaitan SDGs dengan Kerjasama(300 x 100 mm).png" alt="Keterkaitan SDGs dengan Kerjasama"></a></li>
+        <li><a href="PPKN.html#Hubungandenganpancasila"><img src="Hubungan dengan pancasila(300 x 100 mm).png" alt="Hubungan dengan Pancasila"></a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="tentangsaya.html">
+        <img src="Tentang Saya(300 x 100 mm).png" alt="Tentang Saya">
+      </a>
+      <ul class="Dropdown">
+        <li><a href="tentangsaya.html#Biodatadiri&amp;tim"><img src="biodatadiri (300 x 100 mm).png" alt="Biodata Diri"></a></li>
+        <li><a href="tentangsaya.html#Tujuanpembuatan"><img src="Tujuan Pembuatan(300 x 100 mm).png" alt="Tujuan Pembuatan"></a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="dafpus.html" aria-current="page">
+        <img src="Daftar Pustaka(300 x 100 mm).png" alt="Daftar Pustaka">
+      </a>
+    </li>
+  </ul>
+
+  <main class="pustaka" aria-labelledby="judul-pustaka">
+    <h1 class="header" id="judul-pustaka">Daftar Pustaka</h1>
+
+    <ul class="pustaka-daftar">
+      <li>
+        ASEAN Secretariat. (n.d.). <em>Education</em>.
+        <a href="https://asean.org/education/" target="_blank" rel="noopener">
+          https://asean.org/education/
+        </a>
+      </li>
+
+      <li>
+        ASEAN University Network. (n.d.). <em>ASEAN Credit Transfer System (AUN-ACTS)</em>.
+        <a href="https://www.aunsec.org/discover-aun/thematic-networks/aun-acts" target="_blank" rel="noopener">
+          https://www.aunsec.org/discover-aun/thematic-networks/aun-acts
+        </a>
+      </li>
+
+      <li>
+        Baldé, C. P., Kuehr, R., Yamamoto, T., McDonald, R., D’Angelo, E.,
+        Althaf, S., Bel, G., Deubzer, O., Fernandez-Cubillo, E., Forti, V.,
+        Gray, V., Herat, S., Honda, S., Iattoni, G., Khetriwal, D. S.,
+        Luda di Cortemiglia, V., Lobuntsova, Y., Nnorom, I., Pralat, N.,
+        &amp; Wagner, M. (2024). <em>Global e-waste monitor 2024</em>.
+        International Telecommunication Union &amp; United Nations Institute
+        for Training and Research.
+        <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-Waste-Monitor-2024.aspx" target="_blank" rel="noopener">
+          https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-Waste-Monitor-2024.aspx
+        </a>
+      </li>
+
+      <li>
+        Biermann, F., Kanie, N., &amp; Kim, R. E. (2017).
+        Global governance by goal-setting: The novel approach of the UN Sustainable Development Goals.
+        <em>Current Opinion in Environmental Sustainability, 26–27</em>, 26–31.
+        <a href="https://doi.org/10.1016/j.cosust.2017.01.010" target="_blank" rel="noopener">
+          https://doi.org/10.1016/j.cosust.2017.01.010
+        </a>
+      </li>
+
+      <li>
+        Global Partnership for Education. (n.d.). <em>Education in Indonesia</em>.
+        <a href="https://www.globalpartnership.org/where-we-work/indonesia" target="_blank" rel="noopener">
+          https://www.globalpartnership.org/where-we-work/indonesia
+        </a>
+      </li>
+
+      <li>
+        INOVASI. (n.d.). <em>Program INOVASI</em>.
+        <a href="https://www.inovasi.or.id/about/" target="_blank" rel="noopener">
+          https://www.inovasi.or.id/about/
+        </a>
+      </li>
+
+      <li>
+        Kementerian Perencanaan Pembangunan Nasional/Badan Perencanaan Pembangunan Nasional. (2020).
+        <em>Strategi komunikasi pelaksanaan pencapaian Tujuan Pembangunan
+        Berkelanjutan/Sustainable Development Goals (TPB/SDGs) di Indonesia</em>.
+        <a href="https://sdgs.bappenas.go.id/website/wp-content/uploads/2023/11/Strategi-Komunikasi-SDGs.pdf" target="_blank" rel="noopener">
+          https://sdgs.bappenas.go.id/website/wp-content/uploads/2023/11/Strategi-Komunikasi-SDGs.pdf
+        </a>
+      </li>
+
+      <li>
+        Sachs, J. D. (2012). From millennium development goals to sustainable development goals.
+        <em>The Lancet, 379</em>(9832), 2206–2211.
+        <a href="https://doi.org/10.1016/S0140-6736(12)60685-0" target="_blank" rel="noopener">
+          https://doi.org/10.1016/S0140-6736(12)60685-0
+        </a>
+      </li>
+
+      <li>
+        UNESCO. (n.d.-a). <em>Education transforms lives</em>.
+        <a href="https://www.unesco.org/en/education" target="_blank" rel="noopener">
+          https://www.unesco.org/en/education
+        </a>
+      </li>
+
+      <li>
+        UNESCO. (n.d.-b). <em>UNESCO’s Global Education Coalition</em>.
+        <a href="https://www.unesco.org/en/global-education-coalition" target="_blank" rel="noopener">
+          https://www.unesco.org/en/global-education-coalition
+        </a>
+      </li>
+
+      <li>
+        UNESCO. (2023). <em>Global education monitoring report 2023:
+        Technology in education – A tool on whose terms?</em>
+        <a href="https://www.unesco.org/gem-report/en/publication/technology" target="_blank" rel="noopener">
+          https://www.unesco.org/gem-report/en/publication/technology
+        </a>
+      </li>
+
+      <li>
+        UNESCO. (2024, September 12). <em>UNESCO empowers Indonesian teachers to tackle harmful content online</em>.
+        <a href="https://www.unesco.org/en/articles/unesco-empowers-indonesian-teachers-tackle-harmful-content-online" target="_blank" rel="noopener">
+          https://www.unesco.org/en/articles/unesco-empowers-indonesian-teachers-tackle-harmful-content-online
+        </a>
+      </li>
+
+      <li>
+        United Nations. (n.d.-a). <em>Goal 4</em>.
+        <a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener">
+          https://sdgs.un.org/goals/goal4
+        </a>
+      </li>
+
+      <li>
+        United Nations. (n.d.-b). <em>The 17 goals</em>.
+        <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">
+          https://sdgs.un.org/goals
+        </a>
+      </li>
+
+      <li>
+        United Nations. (2015). <em>Transforming our world: The 2030 Agenda for Sustainable Development</em>.
+        <a href="https://sdgs.un.org/2030agenda" target="_blank" rel="noopener">
+          https://sdgs.un.org/2030agenda
+        </a>
+      </li>
+
+      <li>
+        United Nations. (2023). <em>Fast facts – What is sustainable development?</em>
+        <a href="https://www.un.org/sustainabledevelopment/blog/2023/08/what-is-sustainable-development/" target="_blank" rel="noopener">
+          https://www.un.org/sustainabledevelopment/blog/2023/08/what-is-sustainable-development/
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <div style="height: 80px;"></div>
+
+  <footer class="footer-salju" id="ajakan">
+    <p class="judul-footer">
+      <strong>Pendidikan Memandu, Negara Ikut Maju</strong>
+    </p>
+
+    <p>Mari wujudkan pendidikan berkualitas agar setiap anak punya kesempatan belajar dan meraih cita-cita.</p>
+
+    <button type="button" id="snoopy-ke-atas" aria-label="Kembali ke atas">
+      <img src="snoopy-footer.gif" alt="">
+    </button>
+  </footer>
+
+  <div class="salju-layar" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const tombolSnoopy = document.getElementById('snoopy-ke-atas');
+      const stiker = tombolSnoopy.querySelector('img');
+      const stikerAwal = stiker.getAttribute('src');
+      const stikerLoncat = new Image();
+
+      stikerLoncat.src = 'snoopy-loncat.gif';
+
+      let sedangBerjalan = false;
+
+      tombolSnoopy.addEventListener('click', () => {
+        if (sedangBerjalan) return;
+
+        if (kurangiGerak.matches) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+
+        sedangBerjalan = true;
+
+        if (stikerLoncat.naturalWidth > 0) {
+          stiker.src = stikerLoncat.src;
+        }
+
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          setTimeout(() => {
+            stiker.src = stikerAwal;
+            sedangBerjalan = false;
+          }, 1000);
+        }, 700);
+      });
+    })();
+  </script>
+</body>
+</html>

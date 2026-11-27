@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<style>
+  .ips-poster-kartu {
+    container-type: inline-size;
+  }
+
+  #ips-poster-penjelasan > h3 {
+    font-size: clamp(25px, 6.5cqw, 44px) !important;
+    line-height: 1.2;
+  }
+
+  #ips-poster-penjelasan > p {
+    font-size: clamp(17px, 3.55cqw, 24px) !important;
+    line-height: 1.45;
+    text-align: justify;
+  }
+</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Website</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="favicon.ico?v=1">
+  <link rel="shortcut icon" href="favicon.ico?v=1">
+
+  <style>
+    .ips-pengertian {
+      width: 90%;
+      margin: 30px auto;
+      scroll-margin-top: 150px;
+    }
+
+    .ips-kotak-pengertian,
+    .galeri-ips-teks {
+      background: rgb(49 93 88 / 90%);
+      color: #fff;
+      border-radius: 12px;
+    }
+
+    .ips-kotak-pengertian {
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .ips-kotak-pengertian h2,
+    .ips-judul-galeri {
+      width: fit-content;
+      max-width: 100%;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #ead5ac;
+      color: #004580;
+      font-size: clamp(18px, 2vw, 26px);
+    }
+
+    .ips-kotak-pengertian h2 {
+      margin: 0 auto 12px;
+    }
+
+    .ips-kotak-pengertian p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .ips-judul-galeri {
+      margin: 24px auto 14px;
+      text-align: center;
+    }
+
+    .ips-galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: 18px;
+    }
+
+    .ips-galeri-grid summary {
+      display: block;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .ips-galeri-grid summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ips-galeri-grid summary:focus-visible {
+      outline: 3px solid #fcffbf;
+      outline-offset: 4px;
+    }
+
+    .galeri-ips-label {
+      display: grid;
+      place-items: center;
+      min-height: 3.5rem;
+      margin: 0 0 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #ead5ac;
+      color: #004580;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      transition: background-color .25s, color .25s;
+    }
+
+    .ips-galeri-grid summary:is(:hover, :focus-visible) .galeri-ips-label {
+      background-color: #0b4e68;
+      color: #fcffbf;
+    }
+
+    .galeri-ips-foto {
+      position: relative;
+      display: block;
+      aspect-ratio: 5 / 3;
+      overflow: hidden;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+    }
+
+    .galeri-ips-foto img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .galeri-ips-foto img + img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    @media (hover: hover) {
+      .ips-galeri-grid summary:hover img {
+        transform: scale(1.06);
+      }
+
+      .ips-galeri-grid summary:hover img + img {
+        opacity: 1;
+      }
+    }
+
+    .galeri-ips-teks {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .ips-galeri-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 500px) {
+      .ips-galeri-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    #Penegrtian .ips-judul-galeri {
+  background-color: rgb(234 213 172 / 85%);
+  transition: transform 0.3s ease, color 0.3s ease,
+              background-color 0.3s ease, text-shadow 0.3s ease;
+}
+
+#Penegrtian .ips-judul-galeri:hover {
+  transform: scale(1.04);
+  background-color: rgb(112 79 48 / 90%);
+  color: #fcffbf;
+  text-shadow: 0 0 10px rgb(254 226 173 / 55%);
+}
+
+#Penegrtian .ips-galeri-grid .galeri-ips-teks {
+  background-color: rgb(234 213 172 / 85%);
+  color: #332618;
+  text-align: justify;
+}
+  </style>
+</head>
+
+<body class="tema-snoopy" id="top">
+  <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="background_utama.mp4" type="video/mp4">
+  </video>
+
+  <img src="Banner_TIk_Judul.png" alt="header" class="banner-image">
+
+  <ul class="navbar">
+    <li class="dropdown">
+      <a href="index.html">
+        <img src="Beranda (300 x 100 mm).png" alt="Beranda">
+      </a>
+
+      <ul class="Dropdown">
+        <li>
+          <a href="index.html#kampanye">
+            <img src="Kampanye(300 x 100 mm).png" alt="Kampanye">
+          </a>
+        </li>
+        <li>
+          <a href="index.html#sdgs">
+            <img src="SDGs(300 x 100 mm).png" alt="SDGs">
+          </a>
+        </li>
+        <li>
+          <a href="index.html#17-tujuan-sdgs">
+            <img src="17tujuansdgs(300 x 100 mm).png" alt="17 Tujuan SDGs">
+          </a>
+        </li>
+        <li>
+          <a href="#ajakan">
+            <img src="Ajakan(300 x 100 mm).png" alt="Ajakan">
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="ips.html">
+        <img src="IPS (300 x 100 mm).png" alt="IPS">
+      </a>
+
+      <ul class="Dropdown">
+        <li><a href="ips.html#Penegrtian"><img src="pengertian (300 x 100 mm).png" alt="Pengertian"></a></li>
+        <li><a href="ips.html#Jenis"><img src="Jenis(300 x 100 mm).png" alt="Jenis"></a></li>
+        <li><a href="ips.html#3Ciri-CiriSDGs"><img src="3ciricirisdgs(300 x 100 mm).png" alt="3 Ciri-Ciri SDGs"></a></li>
+        <li><a href="ips.html#PengukuranKeberhasilan"><img src="Pengukurankeberhasilan(300 x 100 mm).png" alt="Pengukuran Keberhasilan"></a></li>
+        <li><a href="ips.html#Dampak"><img src="dampak(300 x 100 mm).png" alt="Dampak"></a></li>
+        <li><a href="ips.html#Poster&amp;Penegrtian"><img src="Poster&amp;pengertian(300 x 100 mm).png" alt="Poster dan Pengertian"></a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="PPKN.html">
+        <img src="PPKN(300 x 100 mm).png" alt="PPKN">
+      </a>
+
+      <ul class="Dropdown">
+        <li><a href="PPKN.html#Permasalahandisekitarkita"><img src="Permasalahan di sekitar kita (300 x 100 mm).png" alt="Permasalahan di Sekitar Kita"></a></li>
+        <li><a href="PPKN.html#keterkaitanSDGsdengankerjasama"><img src="Keterkaitan SDGs dengan Kerjasama(300 x 100 mm).png" alt="Keterkaitan SDGs dengan Kerjasama"></a></li>
+        <li><a href="PPKN.html#Hubungandenganpancasila"><img src="Hubungan dengan pancasila(300 x 100 mm).png" alt="Hubungan dengan Pancasila"></a></li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="tentangsaya.html">
+        <img src="Tentang Saya(300 x 100 mm).png" alt="Tentang Saya">
+      </a>
+
+      <ul class="Dropdown">
+        <li><a href="tentangsaya.html#Biodatadiri&amp;tim"><img src="biodatadiri (300 x 100 mm).png" alt="Biodata Diri dan Tim"></a></li>
+        <li><a href="tentangsaya.html#Tujuanpembuatan"><img src="Tujuan Pembuatan(300 x 100 mm).png" alt="Tujuan Pembuatan"></a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="dafpus.html">
+        <img src="Daftar Pustaka(300 x 100 mm).png" alt="Daftar Pustaka">
+      </a>
+    </li>
+  </ul>
+
+<section class="ips-pengertian" id="Penegrtian" aria-labelledby="ips-judul-pengertian">
+  <h2 class="ips-judul-galeri" id="ips-judul-pengertian">
+    Pengertian SDGs Menurut Para Ahli
+  </h2>
+
+  <div class="ips-galeri-grid">
+    <details>
+      <summary>
+        <span class="galeri-ips-label">1. Jeffrey D. Sachs</span>
+        <span class="galeri-ips-foto">
+          <img src="Jeffrey D. Sachs.jpg" alt="jeffrey-sachs">
+        </span>
+      </summary>
+      <p class="galeri-ips-teks">
+        Sachs mengusulkan SDGs sebagai kelanjutan dari
+        <em>Millennium Development Goals</em> (MDGs). Menurutnya, tujuan
+        pembangunan dunia perlu memperhatikan ekonomi, sosial, dan lingkungan
+        secara bersamaan karena ketiganya saling berkaitan. Misalnya,
+        pendidikan yang berkualitas dapat membantu seseorang memperoleh
+        pekerjaan yang layak sekaligus membekalinya dengan pengetahuan untuk
+        menjaga lingkungan. Sachs menyampaikan gagasan ini sebelum 17 tujuan
+        SDGs disepakati pada 2015.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        <span class="galeri-ips-label">2. Frank Biermann</span>
+        <span class="galeri-ips-foto">
+          <img src="Frank Biermann.jpg" alt="frank-biermann">
+        </span>
+      </summary>
+      <p class="galeri-ips-teks">
+        <strong>Tujuan Bersama</strong><br>
+        Dalam artikel yang ditulisnya bersama Kanie dan Kim, SDGs dipandang
+        sebagai cara untuk memberi arah bagi kerja sama antarnegara. Dengan
+        menyepakati tujuan yang sama, negara-negara dapat menentukan persoalan
+        mana yang perlu ditangani bersama. Contohnya, SDG 4 memberi arah yang
+        sama bagi berbagai negara untuk memperluas kesempatan belajar dan
+        meningkatkan mutu pendidikan.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        <span class="galeri-ips-label">3. Norichika Kanie</span>
+        <span class="galeri-ips-foto">
+          <img src="Norichika Kanie.jpg" alt="norichika-kanie">
+        </span>
+      </summary>
+      <p class="galeri-ips-teks">
+        <strong>Penerapan di Setiap Negara</strong><br>
+        Artikel yang ditulis Kanie bersama Biermann dan Kim menjelaskan bahwa
+        setiap negara memiliki keleluasaan untuk menyesuaikan cara mencapai
+        SDGs dengan kondisi dan kebutuhannya. Misalnya, untuk mencapai SDG 4,
+        satu negara dapat memprioritaskan bantuan biaya sekolah, sementara
+        negara lain dapat memprioritaskan pelatihan guru di daerah terpencil.
+        Keduanya mendukung tujuan yang sama melalui langkah yang sesuai dengan
+        masalah yang mereka hadapi.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        <span class="galeri-ips-label">4. Rakhyun E. Kim</span>
+        <span class="galeri-ips-foto">
+          <img src="Rakhyun E. Kim.jpg" alt="rakhyun-kim">
+        </span>
+      </summary>
+      <p class="galeri-ips-teks">
+        <strong>Pelaksanaan dan Pengukuran Kemajuan</strong><br>
+        Dalam artikel bersama tersebut, Kim dan kedua penulis lainnya
+        menekankan pentingnya menerjemahkan tujuan global ke dalam kebijakan
+        nasional dan mengukur kemajuannya. Contohnya, pemerintah dapat
+        mendukung SDG 4 melalui program peningkatan kemampuan membaca.
+        Perkembangannya dapat dilihat dari persentase siswa yang mencapai
+        kemampuan membaca minimum dari waktu ke waktu.
+      </p>
+    </details>
+  </div>
+
+  <div class="ips-kotak-pengertian ips-kesimpulan">
+    <h2>Kesimpulan</h2>
+    <p>
+      SDGs atau Tujuan Pembangunan Berkelanjutan adalah 17 tujuan global yang
+      disepakati oleh negara-negara anggota PBB pada 2015 sebagai bagian dari
+      Agenda 2030. SDGs melanjutkan upaya MDGs dan menjadi panduan bersama
+      untuk meningkatkan kesejahteraan masyarakat, mengembangkan ekonomi,
+      dan menjaga lingkungan.
+    </p>
+  </div>
+</section>
+<section class="ips-pilar" id="Jenis" aria-labelledby="judul-pilar-ips">
+  <h2 class="header" id="judul-pilar-ips">3 Pilar dan Tata Kelola SDGs</h2>
+
+  <div class="ips-pilar-grid">
+    <details class="ips-pilar-kartu">
+      <summary>
+        <span class="ips-pilar-label">Ekonomi</span>
+        <img class="ips-pilar-foto" src="pilar.png.png" alt="">
+      </summary>
+
+      <div class="ips-pilar-penjelasan">
+        <p>
+          Pilar ekonomi berfokus pada pekerjaan yang layak, pertumbuhan ekonomi
+          yang inklusif, dan pembangunan infrastruktur yang bermanfaat bagi
+          masyarakat. Akses energi bersih, inovasi, dan kerja sama antarnegara
+          ikut mendukung tujuan ini.
+        </p>
+        <p><strong>SDGs 7, 8, 9, 10, dan 17</strong></p>
+
+        <div class="ips-pilar-ikon">
+          <img src="sdgs 7 bindo.webp" alt="SDG 7 — Energi Bersih dan Terjangkau" loading="lazy">
+          <img src="sdgs 8 bindo.png" alt="SDG 8 — Pekerjaan Layak dan Pertumbuhan Ekonomi" loading="lazy">
+          <img src="sdgs 9 bindo.webp" alt="SDG 9 — Industri, Inovasi, dan Infrastruktur" loading="lazy">
+          <img src="sdgs 10 bindo.png" alt="SDG 10 — Berkurangnya Kesenjangan" loading="lazy">
+          <img src="sdgs 17 bindo.png" alt="SDG 17 — Kemitraan untuk Mencapai Tujuan" loading="lazy">
+        </div>
+      </div>
+    </details>
+
+    <details class="ips-pilar-kartu">
+      <summary>
+        <span class="ips-pilar-label">Sosial</span>
+        <img class="ips-pilar-foto" src="pilar.png.png" alt="">
+      </summary>
+
+      <div class="ips-pilar-penjelasan">
+        <p>
+          Pilar sosial berfokus pada kebutuhan dasar dan kesempatan yang adil
+          bagi setiap orang. Pilar ini mencakup pengurangan kemiskinan dan
+          kelaparan, layanan kesehatan, pendidikan berkualitas, dan kesetaraan
+          gender. SDG 4 termasuk di dalamnya karena setiap anak berhak belajar.
+        </p>
+        <p><strong>SDGs 1, 2, 3, 4, dan 5</strong></p>
+
+        <div class="ips-pilar-ikon">
+          <img src="sdgs 1 bindo.png" alt="SDG 1 — Tanpa Kemiskinan" loading="lazy">
+          <img src="sdgs 2 bindo.jpg" alt="SDG 2 — Tanpa Kelaparan" loading="lazy">
+          <img src="sdgs 3 bindo.png" alt="SDG 3 — Kehidupan Sehat dan Sejahtera" loading="lazy">
+          <img src="sdgs 4 bindo.png" alt="SDG 4 — Pendidikan Berkualitas" loading="lazy">
+          <img src="sdgs 5 bindo.png" alt="SDG 5 — Kesetaraan Gender" loading="lazy">
+        </div>
+      </div>
+    </details>
+
+    <details class="ips-pilar-kartu">
+      <summary>
+        <span class="ips-pilar-label">Lingkungan</span>
+        <img class="ips-pilar-foto" src="pilar.png.png" alt="">
+      </summary>
+
+      <div class="ips-pilar-penjelasan">
+        <p>
+          Pilar lingkungan berfokus pada perlindungan alam dan penggunaan
+          sumber daya secara bertanggung jawab. Contohnya menjaga air tetap
+          bersih, mengurangi sampah, menangani perubahan iklim, dan melindungi
+          ekosistem laut serta darat.
+        </p>
+        <p><strong>SDGs 6, 11, 12, 13, 14, dan 15</strong></p>
+
+        <div class="ips-pilar-ikon">
+          <img src="sdgs 6 bindo.png" alt="SDG 6 — Air Bersih dan Sanitasi Layak" loading="lazy">
+          <img src="sdgs 11 bindo.png" alt="SDG 11 — Kota dan Permukiman yang Berkelanjutan" loading="lazy">
+          <img src="sdgs 12 bindo.png" alt="SDG 12 — Konsumsi dan Produksi yang Bertanggung Jawab" loading="lazy">
+          <img src="sdgs 13 bindo.png" alt="SDG 13 — Penanganan Perubahan Iklim" loading="lazy">
+          <img src="sdgs 14 bindo.png" alt="SDG 14 — Ekosistem Lautan" loading="lazy">
+          <img src="sdgs 15 bindo.png" alt="SDG 15 — Ekosistem Daratan" loading="lazy">
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="ips-pilar-penjelasan ips-tata-kelola">
+    <div>
+      <h3>Hukum dan Tata Kelola</h3>
+      <p>
+        Pilar ini berfokus pada masyarakat yang damai, akses terhadap keadilan,
+        dan lembaga yang bertanggung jawab. Contohnya adalah menyediakan
+        layanan publik yang transparan, melindungi masyarakat dari kekerasan,
+        dan membuka kesempatan bagi warga untuk ikut dalam pengambilan keputusan.
+      </p>
+      <p><strong>SDG 16 (Perdamaian, Keadilan), dan Kelembagaan yang Tangguh</strong></p>
+    </div>
+
+    <img src="sdgs 16 bindo.webp" alt="SDG 16" loading="lazy">
+  </div>
+</section>
+<section class="ips-ciri" id="3Ciri-CiriSDGs" aria-labelledby="ips-judul-ciri">
+  <h2 class="header" id="ips-judul-ciri">Tiga Ciri SDG 4 (Pendidikan Berkualitas)</h2>
+
+  <div class="ips-ciri-grid">
+    <div class="ips-ciri-kartu">
+      <button class="ips-ciri-tombol" type="button" aria-label="Inklusif dan merata"
+              aria-expanded="false" aria-controls="ips-ciri-inklusif"></button>
+
+     <div class="ips-ciri-sisi ips-ciri-depan" aria-hidden="true">
+  <img src="Ciri-1 (720 x 540 piksel).png" alt="" width="720" height="540">
+</div>
+
+      <div class="ips-ciri-sisi ips-ciri-belakang" id="ips-ciri-inklusif" aria-hidden="true">
+        <h3>Inklusif dan merata</h3>
+        <p>
+          Setiap orang berhak mendapat kesempatan belajar yang adil, termasuk
+          anak dari keluarga kurang mampu, anak penyandang disabilitas, dan
+          anak yang tinggal di daerah terpencil. Agar kesempatan itu
+          benar-benar bisa dimanfaatkan, sekolah perlu menyediakan dukungan
+          sesuai kebutuhan siswa. Misalnya, bantuan biaya transportasi dapat
+          membantu anak yang tinggal jauh dari sekolah, sementara jalur
+          landai dan bahan ajar yang mudah diakses dapat membantu siswa
+          penyandang disabilitas mengikuti kegiatan belajar.
+        </p>
+      </div>
+    </div>
+
+    <div class="ips-ciri-kartu">
+      <button class="ips-ciri-tombol" type="button" aria-label="Berkualitas"
+              aria-expanded="false" aria-controls="ips-ciri-kualitas"></button>
+
+      <div class="ips-ciri-sisi ips-ciri-depan" aria-hidden="true">
+  <img src="Ciri-2 (720 x 540 piksel).png" alt="" width="720" height="540">
+</div>
+
+      <div class="ips-ciri-sisi ips-ciri-belakang" id="ips-ciri-kualitas" aria-hidden="true">
+        <h3>Berkualitas</h3>
+        <p>
+          Pendidikan yang berkualitas membantu siswa memahami apa yang mereka
+          pelajari dan menggunakannya dalam kehidupan sehari-hari. Dalam
+          pelajaran membaca, misalnya, siswa belajar menemukan gagasan utama
+          dan menjelaskan kembali isi bacaan dengan kata-kata sendiri. Dalam
+          matematika, siswa bisa berlatih membandingkan harga atau menghitung
+          pengeluaran. Guru juga dapat memberi umpan balik dan mencoba cara
+          mengajar yang berbeda agar siswa mendapat bantuan ketika mengalami
+          kesulitan.
+        </p>
+      </div>
+    </div>
+
+    <div class="ips-ciri-kartu">
+      <button class="ips-ciri-tombol" type="button" aria-label="Berlangsung sepanjang hayat"
+              aria-expanded="false" aria-controls="ips-ciri-sepanjang-hayat"></button>
+
+      <div class="ips-ciri-sisi ips-ciri-depan" aria-hidden="true">
+  <img src="Ciri-3 (720 x 540 piksel).png" alt="" width="720" height="540">
+</div>
+
+      <div class="ips-ciri-sisi ips-ciri-belakang" id="ips-ciri-sepanjang-hayat" aria-hidden="true">
+        <h3>Berlangsung sepanjang hayat</h3>
+        <p>
+          Kesempatan belajar tersedia sejak usia dini hingga dewasa, sesuai
+          dengan kebutuhan dan tahap kehidupan setiap orang. Anak dapat
+          mengembangkan kemampuan dasar melalui sekolah, sedangkan remaja dan
+          orang dewasa dapat terus belajar melalui pendidikan vokasi, kursus,
+          atau pelatihan kerja. Misalnya, seseorang yang sudah bekerja dapat
+          mengikuti pelatihan komputer untuk mempelajari keterampilan baru
+          yang berguna dalam pekerjaannya. Dengan begitu, setiap orang punya
+          kesempatan untuk terus berkembang sepanjang hidup.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const bagian = document.getElementById('3Ciri-CiriSDGs');
+
+    for (const tombol of bagian.querySelectorAll('.ips-ciri-tombol')) {
+      const belakang = document.getElementById(tombol.getAttribute('aria-controls'));
+
+      tombol.addEventListener('click', () => {
+        const terbuka = tombol.getAttribute('aria-expanded') === 'true';
+        tombol.setAttribute('aria-expanded', String(!terbuka));
+        belakang.setAttribute('aria-hidden', String(terbuka));
+      });
+    }
+  })();
+</script>
+<section class="ips-ciri ips-indikator" id="PengukuranKeberhasilan"
+         aria-labelledby="judul-indikator">
+  <h2 class="header" id="judul-indikator">Indikator Keberhasilan SDG 4</h2>
+
+  <div class="ips-ciri-grid">
+    <div class="ips-ciri-kartu">
+      <button class="ips-ciri-tombol" type="button"
+              aria-label="Kemampuan membaca dan matematika, indikator 4.1.1"
+              aria-expanded="false" aria-controls="indikator-411"></button>
+
+      <div class="ips-ciri-sisi ips-ciri-depan" aria-hidden="true">
+        <img src="4.1.1 (720 x 540 piksel).png" alt="" width="720" height="540">
+      </div>
+
+      <div class="ips-ciri-sisi ips-ciri-belakang" id="indikator-411" aria-hidden="true">
+        <h3>Cara mengukur keberhasilan</h3>
+        <p>
+          Menghitung persentase siswa yang mencapai tingkat kemampuan minimum
+          dalam membaca dan matematika pada jenjang yang diukur.
+        </p>
+      </div>
+    </div>
+
+    <div class="ips-ciri-kartu">
+      <button class="ips-ciri-tombol" type="button"
+              aria-label="Penyelesaian sekolah, indikator 4.1.2"
+              aria-expanded="false" aria-controls="indikator-412"></button>
+
+      <div class="ips-ciri-sisi ips-ciri-depan" aria-hidden="true">
+        <img src="4.1.2 (720 x 540 piksel).png" alt="" width="720" height="540">
+      </div>
+
+      <div class="ips-ciri-sisi ips-ciri-belakang" id="indikator-412" aria-hidden="true">
+        <h3>Cara mengukur keberhasilan</h3>
+        <p>
+          Menghitung persentase anak dan remaja dalam kelompok usia yang diukur
+          yang sudah menyelesaikan SD, SMP, atau SMA dan jenjang sederajat.
+        </p>
+      </div>
+    </div>
+
+    <div class="ips-ciri-kartu">
+      <button class="ips-ciri-tombol" type="button"
+              aria-label="Kesetaraan pendidikan, indikator 4.5.1"
+              aria-expanded="false" aria-controls="indikator-451"></button>
+
+      <div class="ips-ciri-sisi ips-ciri-depan" aria-hidden="true">
+        <img src="4.1.3 (720 x 540 piksel).png" alt="" width="720" height="540">
+      </div>
+
+      <div class="ips-ciri-sisi ips-ciri-belakang" id="indikator-451" aria-hidden="true">
+        <h3>Cara mengukur keberhasilan</h3>
+        <p>
+          Membandingkan hasil indikator pendidikan antarkelompok, misalnya
+          antara siswa perempuan dan laki-laki atau antara penduduk desa
+          dan kota. Perbandingan yang mendekati 1 menunjukkan hasil yang
+          semakin setara.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const bagian = document.getElementById('PengukuranKeberhasilan');
+    const gaya = document.createElement('style');
+
+    gaya.textContent = `
+      .ips-indikator .ips-ciri-sisi {
+        box-sizing: border-box;
+        border: 3px solid #9d8bc7;
+      }
+
+      .ips-indikator .ips-ciri-depan {
+        display: grid;
+        place-items: center;
+        padding: 0;
+        overflow: hidden;
+        background-color: #dfd9f2;
+      }
+
+      .ips-indikator .ips-ciri-depan > img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .ips-indikator .ips-ciri-belakang {
+        background-color: rgb(35 53 82 / 96%);
+      }
+
+      .ips-indikator .ips-ciri-belakang h3 {
+        color: #e6dcff;
+      }
+
+      @media (hover: hover) {
+        .ips-indikator .ips-ciri-kartu:hover .ips-ciri-sisi {
+          border-color: #e6dcff;
+          box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
+        }
+
+        .ips-indikator .ips-ciri-kartu:hover .ips-ciri-depan > img {
+          filter: brightness(1.08);
+        }
+      }
+    `;
+    document.head.append(gaya);
+
+    for (const tombol of bagian.querySelectorAll('.ips-ciri-tombol')) {
+      const belakang = document.getElementById(tombol.getAttribute('aria-controls'));
+
+      tombol.addEventListener('click', () => {
+        const terbuka = tombol.getAttribute('aria-expanded') === 'true';
+        tombol.setAttribute('aria-expanded', String(!terbuka));
+        belakang.setAttribute('aria-hidden', String(terbuka));
+      });
+    }
+  })();
+</script>
+ <section class="ips-dampak" id="Dampak" aria-labelledby="judul-dampak">
+  <h2 class="header" id="judul-dampak">
+    Dampak bagi Masyarakat dan Lingkungan
+  </h2>
+
+  <div class="ips-dampak-grid">
+    <article class="ips-dampak-kartu" aria-label="Masyarakat">
+      <img src="masyarakat(720 x 540 piksel).png" alt=""
+           width="720" height="540" loading="lazy">
+
+      <div class="ips-dampak-isi ips-dampak-positif">
+        <h3>Dampak positif</h3>
+        <p>
+          Pendidikan membantu siswa mengembangkan keterampilan dan membuka
+          lebih banyak pilihan untuk melanjutkan studi atau bekerja.
+        </p>
+      </div>
+
+      <div class="ips-dampak-isi ips-dampak-negatif">
+        <h3>Potensi dampak negatif</h3>
+        <p>
+          Pembelajaran daring dapat memperlebar kesenjangan jika hanya sebagian
+          siswa memiliki perangkat dan akses internet yang memadai.
+        </p>
+      </div>
+    </article>
+
+    <article class="ips-dampak-kartu" aria-label="Lingkungan">
+      <img src="lingkungan(720 x 540 piksel).png" alt=""
+           width="720" height="540" loading="lazy">
+
+      <div class="ips-dampak-isi ips-dampak-positif">
+        <h3>Dampak positif</h3>
+        <p>
+          Pendidikan tentang lingkungan mendorong siswa memahami dan
+          menerapkan kebiasaan seperti menghemat air dan mengurangi sampah.
+        </p>
+      </div>
+
+      <div class="ips-dampak-isi ips-dampak-negatif">
+        <h3>Potensi dampak negatif</h3>
+        <p>
+          Pengadaan gawai untuk pembelajaran dapat menambah sampah elektronik
+          jika perangkat rusak atau usang tidak dikelola dengan baik.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="ips-poster" id="Poster&amp;Penegrtian" aria-labelledby="judul-poster">
+  <h2 class="header" id="judul-poster">Poster dan Penjelasan</h2>
+  <p class="ips-poster-petunjuk">Klik kartu untuk membaliknya.</p>
+
+  <div class="ips-poster-kartu">
+    <button type="button" class="ips-poster-tombol"
+            aria-expanded="false"
+            aria-controls="ips-poster-penjelasan"
+            aria-label="Baca penjelasan poster"></button>
+
+    <div class="ips-poster-sisi ips-poster-depan">
+      <img src="Poster IPS SDGs Website.png"
+           alt="Poster SDG 4 — Pendidikan Berkualitas"
+           loading="lazy">
+    </div>
+
+    <div class="ips-poster-sisi ips-poster-belakang"
+         id="ips-poster-penjelasan" aria-hidden="true">
+      <h3>Penjelasan Poster Pendidikan Berkualitas</h3>
+
+      <p>
+        Poster ini mengangkat <strong>SDG 4 — Pendidikan Berkualitas</strong>.
+        Di tengah poster, ada gambar seorang pelajar yang sedang menulis di
+        buku. Tiga gambar di sekelilingnya menunjukkan hal-hal yang dapat
+        memengaruhi proses belajar, yaitu <strong>metode mengajar, lingkungan,
+        serta kesiapan dan kondisi pelajar</strong>. Cara mengajar yang jelas,
+        misalnya dengan memberi contoh dan mengajak siswa berdiskusi, membantu
+        mereka memahami materi. Lingkungan yang aman dan nyaman membuat siswa
+        lebih berani bertanya dan menyampaikan pendapat. Selain itu, kondisi
+        pelajar, seperti kesehatan dan waktu istirahat yang cukup, juga
+        memengaruhi kemampuan mereka untuk berkonsentrasi.
+      </p>
+
+      <p>
+        Slogan <strong>“Berbagi ilmu, buka jalan untuk semua maju!”</strong>
+        mengajak kita mendukung pendidikan berkualitas lewat tindakan sederhana.
+        Sebagai pelajar, kita bisa meminjamkan buku, menjelaskan materi yang
+        sulit dengan kata-kata sendiri, atau mengajak teman belajar bersama.
+        Saat belajar bersama, teman yang masih bingung mendapat kesempatan
+        untuk bertanya, sementara kita juga bisa menguji pemahaman sendiri.
+        Melalui poster ini, saya ingin menyampaikan bahwa kita bisa mulai dari
+        lingkungan sekolah untuk membantu lebih banyak anak mendapat kesempatan
+        belajar dan meraih cita-cita.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const bagian = document.getElementById('Poster&Penegrtian');
+    const tombol = bagian.querySelector('.ips-poster-tombol');
+    const depan = bagian.querySelector('.ips-poster-depan');
+    const belakang = document.getElementById('ips-poster-penjelasan');
+
+    tombol.addEventListener('click', () => {
+      const buka = tombol.getAttribute('aria-expanded') === 'false';
+      tombol.setAttribute('aria-expanded', String(buka));
+      tombol.setAttribute('aria-label',
+        buka ? 'Tampilkan kembali poster' : 'Baca penjelasan poster');
+      depan.setAttribute('aria-hidden', String(buka));
+      belakang.setAttribute('aria-hidden', String(!buka));
+    });
+  })();
+</script>
+
+
+  <div style="height: 80px;"></div>
+
+  <footer class="footer-salju" id="ajakan">
+    <p class="judul-footer">
+      <strong>Pendidikan Memandu, Negara Ikut Maju</strong>
+    </p>
+    <p>Mari wujudkan pendidikan berkualitas agar setiap anak punya kesempatan belajar dan meraih cita-cita.</p>
+
+    <a id="snoopy-ke-atas" href="#top" aria-label="Kembali ke atas">
+  <img class="snoopy-diam" src="snoopy-footer.gif" alt="">
+  <img class="snoopy-loncat" src="snoopy-loncat.gif" alt="">
+</a>
+  </footer>
+
+  <div class="salju-layar" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const tombolSnoopy = document.getElementById('snoopy-ke-atas');
+      const stiker = tombolSnoopy.querySelector('img');
+      const stikerAwal = stiker.getAttribute('src');
+      const stikerLoncat = new Image();
+      stikerLoncat.src = 'snoopy-loncat.gif';
+
+      let sedangBerjalan = false;
+
+      tombolSnoopy.addEventListener('click', () => {
+        if (sedangBerjalan) return;
+
+        if (kurangiGerak.matches) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+
+        sedangBerjalan = true;
+
+        if (stikerLoncat.naturalWidth > 0) {
+          stiker.src = stikerLoncat.src;
+        }
+
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          setTimeout(() => {
+            stiker.src = stikerAwal;
+            sedangBerjalan = false;
+          }, 1000);
+        }, 700);
+      });
+    })();
+  </script>
+</body>
+</html>

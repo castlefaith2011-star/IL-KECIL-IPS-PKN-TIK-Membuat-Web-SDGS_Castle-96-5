@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="stylesheet" href="index.css">
+
+  <style id="gaya-roda-sdg">
+  </style>
+</head>
+<body class="beranda" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendidikan Memandu, Negara Ikut Maju</title>
+
+  <style>
+    .navbar > li.dropdown > ul.Dropdown {
+      width: 215px !important;
+      box-sizing: border-box;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .navbar > li.dropdown > ul.Dropdown > li > a {
+      display: block;
+    }
+
+    .navbar > li.dropdown > ul.Dropdown > li > a > img {
+      display: block;
+      width: 185px !important;
+      height: auto;
+      margin: 0 auto;
+    }
+  </style>
+
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="favicon.ico?v=1">
+
+  <style>
+    body.beranda {
+      margin: 0;
+      isolation: isolate;
+    }
+
+    .beranda > .background-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.45;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .beranda > .banner-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .beranda #kampanye,
+    .beranda #sdgs,
+    .beranda .pilar-sdgs,
+    .beranda .roda-sdgs,
+    .beranda #ajakan {
+      scroll-margin-top: 120px;
+    }
+
+    .beranda .navbar .tautan-pilar {
+      display: block;
+      padding: 10px;
+      border-radius: 12px;
+      background: #ead5ac;
+      color: #004580;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .beranda .navbar .tautan-pilar:hover,
+    .beranda .navbar .tautan-pilar:focus-visible {
+      background: #0b4e68;
+      color: white;
+    }
+
+    .beranda .navbar .dropdown:focus-within > .Dropdown {
+      display: block;
+    }
+
+    .konten-beranda {
+      display: grid;
+      gap: 28px;
+      width: 90%;
+      margin: 30px auto;
+    }
+
+    .baris-kampanye {
+      display: grid;
+      grid-template-columns: minmax(0, min(36%, 400px)) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .beranda #galeri-beranda {
+      position: relative;
+      align-self: stretch;
+      width: 100%;
+      max-width: none;
+      min-height: 220px;
+      aspect-ratio: auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #b4bda9;
+    }
+
+    .beranda #galeri-beranda > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .beranda #galeri-beranda > img[hidden] {
+      display: none;
+    }
+
+    .konten-beranda .container {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: clamp(18px, 2.5vw, 30px);
+      border-radius: 12px;
+      background: rgb(49 93 88 / 65%);
+      color: white;
+    }
+
+    .konten-beranda .header {
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .konten-beranda .isi p {
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+
+    .pilar-sdgs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pilar-sdgs > .header {
+      grid-column: 1 / -1;
+      margin-bottom: 0;
+    }
+
+    .pilar-sdgs .card {
+      min-width: 0;
+    }
+
+    .roda-sdgs {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: clamp(20px, 3vw, 44px);
+      width: 100%;
+    }
+
+    .roda-sdgs .sdg-roda {
+      width: 100%;
+      max-width: 500px;
+      justify-self: center;
+    }
+
+    .roda-sdgs #sdg-gambar {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .roda-sdgs #sdg-penjelasan[hidden] {
+      display: none;
+    }
+
+    .roda-sdgs #sdg-penjelasan:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 150px);
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+      padding: clamp(18px, 2.4vw, 30px);
+      border-radius: 12px;
+      background: #243b55;
+      color: white;
+    }
+
+    .roda-sdgs #sdg-judul {
+      margin: 0 0 12px;
+      font-size: clamp(21px, 1.9vw, 30px);
+      line-height: 1.25;
+    }
+
+    .roda-sdgs #sdg-isi {
+      margin: 0;
+      font-size: clamp(15px, 1.05vw, 18px);
+      line-height: 1.6;
+    }
+
+    .roda-sdgs #sdg-foto {
+      display: block;
+      width: 100%;
+      max-width: 150px;
+      height: auto;
+      border-radius: 12px;
+      justify-self: center;
+    }
+
+    .beranda .footer-salju {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      box-sizing: border-box;
+      width: 90%;
+      margin: 40px auto 20px;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: #243b55;
+      color: white;
+      text-align: center;
+    }
+
+    .beranda .footer-salju p {
+      margin: 0 auto;
+      font-size: clamp(16px, 2vw, 22px);
+      line-height: 1.5;
+    }
+
+    .beranda .footer-salju .judul-footer {
+      width: fit-content;
+      margin: 0 auto 8px;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .beranda .judul-footer:hover {
+      color: #fcffbf;
+      transform: scale(1.05);
+      text-shadow: 0 0 12px rgb(254 226 173 / 80%);
+    }
+
+    .beranda .footer-salju::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 30%, white 1.5px, transparent 2.5px),
+        radial-gradient(circle at 65% 55%, #e1eff9 2px, transparent 2.5px),
+        radial-gradient(circle at 80% 15%, white 1px, transparent 2px);
+      background-size: 110px 120px, 160px 160px, 210px 200px;
+      opacity: 0.65;
+      animation: salju-beranda 7s linear infinite;
+    }
+
+    @keyframes salju-beranda {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 0 120px, 0 160px, 0 200px; }
+    }
+
+    .beranda #snoopy-ke-atas {
+      display: block;
+      width: min(180px, 80%);
+      margin: 12px auto 0;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .beranda #snoopy-ke-atas img {
+      display: block;
+      width: 100%;
+      height: 130px;
+      object-fit: contain;
+    }
+
+    .beranda #snoopy-ke-atas .snoopy-loncat {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .beranda #snoopy-ke-atas:is(:hover, :active, :focus-visible) .snoopy-diam {
+        display: none;
+      }
+
+      .beranda #snoopy-ke-atas:is(:hover, :active, :focus-visible) .snoopy-loncat {
+        display: block;
+      }
+    }
+
+    .beranda #snoopy-ke-atas:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .roda-sdgs #sdg-penjelasan:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .baris-kampanye,
+      .pilar-sdgs,
+      .roda-sdgs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .beranda #galeri-beranda {
+        width: min(100%, 400px);
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        justify-self: center;
+      }
+
+      .roda-sdgs .sdg-roda {
+        width: min(100%, 380px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .beranda > .background-video {
+        display: none;
+      }
+
+      .beranda .footer-salju::before {
+        animation: none;
+      }
+
+      .beranda .judul-footer {
+        transition: none;
+      }
+
+      .beranda .judul-footer:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="beranda" id="top">
+  <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="background_utama.mp4" type="video/mp4">
+  </video>
+
+  <div class="salju-layar" aria-hidden="true"></div>
+
+  <img
+    src="Banner_TIk_Judul.png"
+    alt="Pendidikan Memandu, Negara Ikut Maju"
+    class="banner-image"
+  >
+
+  <ul class="navbar">
+    <li class="dropdown">
+      <a href="index.html">
+        <img src="Beranda (300 x 100 mm).png" alt="Beranda">
+      </a>
+
+      <ul class="Dropdown">
+        <li>
+          <a href="#kampanye">
+            <img src="Kampanye(300 x 100 mm).png" alt="Kampanye">
+          </a>
+        </li>
+        <li>
+          <a href="#sdgs">
+            <img src="SDGs(300 x 100 mm).png" alt="SDGs">
+          </a>
+        </li>
+        <li>
+          <a href="#17-tujuan-sdgs">
+            <img src="17tujuansdgs(300 x 100 mm).png" alt="17 Tujuan SDGs">
+          </a>
+        </li>
+        <li>
+          <a href="#ajakan">
+            <img src="Ajakan(300 x 100 mm).png" alt="Ajakan">
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="ips.html">
+        <img src="IPS (300 x 100 mm).png" alt="IPS">
+      </a>
+
+      <ul class="Dropdown">
+        <li>
+          <a href="ips.html#Penegrtian">
+            <img src="pengertian (300 x 100 mm).png" alt="Pengertian">
+          </a>
+        </li>
+        <li>
+          <a href="ips.html#Jenis">
+            <img src="Jenis(300 x 100 mm).png" alt="Jenis">
+          </a>
+        </li>
+        <li>
+          <a href="ips.html#3Ciri-CiriSDGs">
+            <img src="3ciricirisdgs(300 x 100 mm).png" alt="3 Ciri-Ciri SDGs">
+          </a>
+        </li>
+        <li>
+          <a href="ips.html#PengukuranKeberhasilan">
+            <img src="Pengukurankeberhasilan(300 x 100 mm).png" alt="Pengukuran Keberhasilan">
+          </a>
+        </li>
+        <li>
+          <a href="ips.html#Dampak">
+            <img src="dampak(300 x 100 mm).png" alt="Dampak">
+          </a>
+        </li>
+        <li>
+          <a href="ips.html#Poster&amp;Penegrtian">
+            <img src="Poster&amp;pengertian(300 x 100 mm).png" alt="Poster dan Pengertian">
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="PPKN.html">
+        <img src="PPKN(300 x 100 mm).png" alt="PPKN">
+      </a>
+
+      <ul class="Dropdown">
+        <li>
+          <a href="PPKN.html#Permasalahandisekitarkita">
+            <img src="Permasalahan di sekitar kita (300 x 100 mm).png"
+              alt="Permasalahan di Sekitar Kita">
+          </a>
+        </li>
+        <li>
+          <a href="PPKN.html#keterkaitanSDGsdengankerjasama">
+            <img src="Keterkaitan SDGs dengan Kerjasama(300 x 100 mm).png"
+              alt="Keterkaitan SDGs dengan Kerjasama">
+          </a>
+        </li>
+        <li>
+          <a href="PPKN.html#Hubungandenganpancasila">
+            <img src="Hubungan dengan pancasila(300 x 100 mm).png"
+              alt="Hubungan dengan Pancasila">
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown">
+      <a href="tentangsaya.html">
+        <img src="Tentang Saya(300 x 100 mm).png" alt="Tentang Saya">
+      </a>
+
+      <ul class="Dropdown">
+        <li>
+          <a href="tentangsaya.html#Biodatadiri&amp;tim">
+            <img src="biodatadiri (300 x 100 mm).png" alt="Biodata Diri dan Tim">
+          </a>
+        </li>
+        <li>
+          <a href="tentangsaya.html#Tujuanpembuatan">
+            <img src="Tujuan Pembuatan(300 x 100 mm).png" alt="Tujuan Pembuatan">
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="dafpus.html">
+        <img src="Daftar Pustaka(300 x 100 mm).png" alt="Daftar Pustaka">
+      </a>
+    </li>
+  </ul>
+
+  <main class="konten-beranda">
+    <section class="baris-kampanye" id="kampanye" aria-labelledby="judul-kampanye">
+      <div class="galeri-box" id="galeri-beranda">
+        <img src="foto_kerjasama_antarnegara.jpeg" alt="Foto kerja sama antarnegara">
+        <img src="foto_kegiatan_kjsm.jpeg" alt="Foto kegiatan kerja sama">
+        <img src="foto_sdgs.png" alt="Logo Tujuan Pembangunan Berkelanjutan">
+        <img src="foto_pertemuan.jpg" alt="Foto pertemuan antarnegara">
+        <img src="kerjasama.jpg" alt="Foto kegiatan antarnegara">
+      </div>
+
+      <div class="container">
+        <div class="isi">
+          <h1 class="header" id="judul-kampanye">Pendidikan Memandu, Negara Ikut Maju</h1>
+          <p class="nama">Setiap anak berhak mendapatkan pendidikan yang berkualitas. Melalui pendidikan, kita belajar memahami dunia, mengembangkan kemampuan, dan membuka lebih banyak pilihan untuk masa depan. Namun, masih ada anak yang kesulitan bersekolah karena biaya, jarak, atau karena harus membantu keluarganya bekerja. Ada juga anak yang sudah bersekolah, tetapi belum mendapat buku, fasilitas, atau dukungan belajar yang mereka perlukan.</p>
+          <p>Untuk menjawab tantangan tersebut, Tujuan Pembangunan Berkelanjutan (SDGs) menetapkan Pendidikan Berkualitas sebagai tujuan keempat. SDG 4 mengajak seluruh negara, termasuk Indonesia, untuk memastikan pendidikan yang inklusif, merata, dan berkualitas serta membuka kesempatan belajar sepanjang hayat bagi semua. Dengan kesempatan belajar yang lebih merata, lebih banyak anak dapat mengembangkan bakatnya dan ikut berkontribusi bagi masyarakat.</p>
+          <p>Melalui semangat “Pendidikan Memandu, Negara Ikut Maju!”, kita bisa mulai dari lingkungan sekolah. Mari ajak teman yang kesulitan memahami pelajaran untuk belajar bersama, bagikan buku bacaan yang masih layak, dan ciptakan suasana kelas yang membuat setiap orang berani bertanya.</p>
+          <p>Kesempatan belajar bisa bermula dari hal sederhana, seperti satu buku yang dipinjamkan atau waktu yang kita luangkan untuk menjelaskan pelajaran kepada teman. Mari saling membantu agar setiap anak punya kesempatan untuk belajar, berkembang, dan meraih cita-citanya.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="sdgs" aria-labelledby="judul-sdgs">
+      <div class="isi">
+        <h2 class="header" id="judul-sdgs">Pengertian SDGs</h2>
+        <p class="nama">Sustainable Development Goals (SDGs) atau Tujuan Pembangunan Berkelanjutan (TPB) adalah 17 tujuan global yang disepakati oleh negara-negara anggota Perserikatan Bangsa-Bangsa (PBB) pada tahun 2015 sebagai bagian dari Agenda 2030. Tujuan ini mencakup berbagai hal, seperti mengurangi kemiskinan, memperluas akses pendidikan, dan menjaga lingkungan. Pembangunan disebut berkelanjutan jika dapat memenuhi kebutuhan kita sekarang sambil menjaga kemampuan generasi mendatang untuk memenuhi kebutuhan mereka sendiri.</p>
+        <p>SDGs melanjutkan Millennium Development Goals (MDGs) atau Tujuan Pembangunan Milenium, yang mencakup 8 tujuan global selama periode 2000–2015. Saat periode MDGs berakhir, negara-negara anggota PBB menyepakati SDGs untuk melanjutkan upaya tersebut sekaligus memperluas cakupannya, misalnya dengan memasukkan isu energi bersih, konsumsi yang bertanggung jawab, dan perubahan iklim. SDGs berlaku bagi semua negara, termasuk Indonesia, dan mencakup tiga dimensi pembangunan yang saling berkaitan, yaitu sosial, ekonomi, dan lingkungan. Salah satunya adalah SDG 4: Pendidikan Berkualitas, yang bertujuan memastikan setiap orang mendapat kesempatan belajar yang setara, memperoleh pendidikan yang bermutu, dan dapat terus belajar sepanjang hidup.</p>
+        <p>SDG 4 (Pendidikan Berkualitas) termasuk dalam pilar sosial karena bertujuan agar setiap orang memperoleh kesempatan belajar yang adil dan berkualitas. Ketiga pilar ini juga saling berkaitan. Melalui pendidikan, kita bisa mengembangkan keterampilan untuk bekerja sekaligus belajar cara menjaga lingkungan.</p>
+      </div>
+    </section>
+
+    <section class="roda-sdgs roda-sdgs-pas" id="17-tujuan-sdgs" aria-label="17 Tujuan SDGs">
+      <div class="sdg-roda">
+        <img id="sdg-gambar" src="roda-sdgs.png"
+          alt="Roda 17 Tujuan SDGs. Pilih bagian berwarna untuk melihat penjelasannya.">
+
+        <div class="sdg-area-klik">
+          <label class="sdg-potongan" for="pilih-sdg-01"></label>
+          <label class="sdg-potongan" for="pilih-sdg-02"></label>
+          <label class="sdg-potongan" for="pilih-sdg-03"></label>
+          <label class="sdg-potongan" for="pilih-sdg-04"></label>
+          <label class="sdg-potongan" for="pilih-sdg-05"></label>
+          <label class="sdg-potongan" for="pilih-sdg-06"></label>
+          <label class="sdg-potongan" for="pilih-sdg-07"></label>
+          <label class="sdg-potongan" for="pilih-sdg-08"></label>
+          <label class="sdg-potongan" for="pilih-sdg-09"></label>
+          <label class="sdg-potongan" for="pilih-sdg-10"></label>
+          <label class="sdg-potongan" for="pilih-sdg-11"></label>
+          <label class="sdg-potongan" for="pilih-sdg-12"></label>
+          <label class="sdg-potongan" for="pilih-sdg-13"></label>
+          <label class="sdg-potongan" for="pilih-sdg-14"></label>
+          <label class="sdg-potongan" for="pilih-sdg-15"></label>
+          <label class="sdg-potongan" for="pilih-sdg-16"></label>
+          <label class="sdg-potongan" for="pilih-sdg-17"></label>
+        </div>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-01" aria-label="SDG 1 Tanpa Kemiskinan">
+        <article class="sdg-panel">
+          <div>
+            <h2>1. Tanpa Kemiskinan</h2>
+            <p>Kemiskinan dapat membuat keluarga sulit memenuhi kebutuhan dasar seperti makanan, tempat tinggal, dan biaya sekolah. Tujuan ini mendorong perlindungan sosial dan kesempatan memperoleh penghasilan yang layak. Contohnya, bantuan biaya pendidikan dapat membantu anak tetap bersekolah ketika keluarganya mengalami kesulitan ekonomi.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-01.jpg" alt="Ilustrasi Tanpa Kemiskinan" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-02" aria-label="SDG 2 Tanpa Kelaparan">
+        <article class="sdg-panel">
+          <div>
+            <h2>2. Tanpa Kelaparan</h2>
+            <p>Setiap orang perlu mendapat makanan yang cukup, aman, dan bergizi. Tujuan ini juga mendukung pertanian yang berkelanjutan agar pangan tetap tersedia. Contohnya, penyimpanan hasil panen yang baik mengurangi pangan yang rusak, sementara menu sekolah yang beragam membantu memenuhi kebutuhan gizi murid.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-02.jpg" alt="Ilustrasi Tanpa Kelaparan" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-03" aria-label="SDG 3 Kehidupan Sehat dan Sejahtera">
+        <article class="sdg-panel">
+          <div>
+            <h2>3. Kehidupan Sehat dan Sejahtera</h2>
+            <p>Tujuan ini mendorong akses terhadap layanan kesehatan bagi semua usia, termasuk pencegahan penyakit, perawatan ibu dan bayi, serta dukungan kesehatan mental. Contohnya, imunisasi membantu mencegah penyakit tertentu, sementara layanan konseling memberi ruang bagi pelajar untuk menyampaikan kesulitan yang mereka hadapi.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-03.jpg" alt="Ilustrasi Kehidupan Sehat dan Sejahtera" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-04" aria-label="SDG 4 Pendidikan Berkualitas">
+        <article class="sdg-panel">
+          <div>
+            <h2>4. Pendidikan Berkualitas</h2>
+            <p>Setiap orang berhak memperoleh pendidikan yang inklusif, merata, dan bermutu serta kesempatan belajar sepanjang hidup. Sebagian anak membutuhkan bantuan karena biaya, jarak ke sekolah, atau fasilitas belajar yang terbatas. Bantuan transportasi, buku yang mudah diakses, dan pendampingan membaca dapat membantu lebih banyak murid bersekolah dan memahami pelajaran.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-04.jpg" alt="Ilustrasi Pendidikan Berkualitas" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-05" aria-label="SDG 5 Kesetaraan Gender">
+        <article class="sdg-panel">
+          <div>
+            <h2>5. Kesetaraan Gender</h2>
+            <p>Perempuan dan laki-laki perlu mendapat hak dan kesempatan yang setara di sekolah, tempat kerja, dan masyarakat. Tujuan ini juga mendorong penghapusan diskriminasi dan kekerasan terhadap perempuan dan anak perempuan. Di sekolah, semua murid bisa mendapat kesempatan yang sama untuk memimpin kelompok, mengikuti lomba, dan memilih kegiatan sesuai minatnya.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-05.jpg" alt="Ilustrasi Kesetaraan Gender" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-06" aria-label="SDG 6 Air Bersih dan Sanitasi Layak">
+        <article class="sdg-panel">
+          <div>
+            <h2>6. Air Bersih dan Sanitasi Layak</h2>
+            <p>Air minum yang aman, toilet yang layak, dan fasilitas cuci tangan membantu menjaga kesehatan. Tujuan ini juga mencakup pengolahan air limbah dan perlindungan sumber air. Contohnya, sekolah dapat merawat toilet dan menyediakan sabun, sementara warga dapat membantu menjaga sungai dengan membuang sampah pada tempatnya.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-06.jpg" alt="Ilustrasi Air Bersih dan Sanitasi Layak" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-07" aria-label="SDG 7 Energi Bersih dan Terjangkau">
+        <article class="sdg-panel">
+          <div>
+            <h2>7. Energi Bersih dan Terjangkau</h2>
+            <p>Rumah, sekolah, dan fasilitas kesehatan membutuhkan energi yang andal dan terjangkau. Tujuan ini mendorong penggunaan energi terbarukan dan pemakaian energi yang lebih efisien. Contohnya, panel surya dapat memasok sebagian kebutuhan listrik sekolah, sementara mematikan lampu di ruang kosong menghemat listrik.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-07.jpg" alt="Ilustrasi Energi Bersih dan Terjangkau" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-08" aria-label="SDG 8 Pekerjaan Layak dan Pertumbuhan Ekonomi">
+        <article class="sdg-panel">
+          <div>
+            <h2>8. Pekerjaan Layak dan Pertumbuhan Ekonomi</h2>
+            <p>Pertumbuhan ekonomi dapat membuka kesempatan kerja dan meningkatkan kesejahteraan. Pekerjaan yang layak mencakup penghasilan yang adil, kondisi kerja yang aman, serta perlindungan bagi pekerja. Contohnya, pelatihan keterampilan dapat membantu anak muda memasuki dunia kerja, sementara prosedur keselamatan membantu mencegah kecelakaan kerja.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-08.jpg" alt="Ilustrasi Pekerjaan Layak dan Pertumbuhan Ekonomi" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-09" aria-label="SDG 9 Industri, Inovasi, dan Infrastruktur">
+        <article class="sdg-panel">
+          <div>
+            <h2>9. Industri, Inovasi, dan Infrastruktur</h2>
+            <p>Jalan, transportasi, internet, dan fasilitas umum yang andal membantu masyarakat belajar, bekerja, dan memperoleh layanan. Tujuan ini juga mendukung industri yang menggunakan energi dan bahan baku dengan efisien. Contohnya, akses internet di wilayah terpencil dapat membantu murid menggunakan sumber belajar digital.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-09.jpg" alt="Ilustrasi Industri, Inovasi, dan Infrastruktur" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-10" aria-label="SDG 10 Berkurangnya Kesenjangan">
+        <article class="sdg-panel">
+          <div>
+            <h2>10. Berkurangnya Kesenjangan</h2>
+            <p>Kesenjangan terjadi ketika sebagian orang sulit mendapat kesempatan karena kondisi ekonomi, tempat tinggal, disabilitas, atau latar belakangnya. Tujuan ini mendorong layanan dan fasilitas yang lebih inklusif. Contohnya, jalur landai dan materi belajar yang dapat dibaca pembaca layar membantu lebih banyak murid menggunakan fasilitas sekolah.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-10.jpg" alt="Ilustrasi Berkurangnya Kesenjangan" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-11" aria-label="SDG 11 Kota dan Permukiman yang Berkelanjutan">
+        <article class="sdg-panel">
+          <div>
+            <h2>11. Kota dan Permukiman yang Berkelanjutan</h2>
+            <p>Kota perlu menyediakan hunian yang layak, transportasi yang aman, ruang publik, dan layanan pengelolaan sampah. Kesiapan menghadapi bencana juga membantu melindungi warga. Jalur pejalan kaki yang aman dan angkutan umum yang terjangkau dapat memudahkan warga pergi ke sekolah dan tempat kerja.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-11.jpg" alt="Ilustrasi Kota dan Permukiman yang Berkelanjutan" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-12" aria-label="SDG 12 Konsumsi dan Produksi yang Bertanggung Jawab">
+        <article class="sdg-panel">
+          <div>
+            <h2>12. Konsumsi dan Produksi yang Bertanggung Jawab</h2>
+            <p>Tujuan ini mendorong penggunaan air, energi, dan bahan baku secara efisien serta pengurangan sampah. Di sekolah, murid bisa mengambil makanan sesuai porsi, membawa wadah pakai ulang, dan memilah sampah. Produsen juga dapat membantu dengan merancang kemasan yang bisa digunakan kembali atau didaur ulang.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-12.jpg" alt="Ilustrasi Konsumsi dan Produksi yang Bertanggung Jawab" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-13" aria-label="SDG 13 Penanganan Perubahan Iklim">
+        <article class="sdg-panel">
+          <div>
+            <h2>13. Penanganan Perubahan Iklim</h2>
+            <p>Tujuan ini mendorong pengurangan emisi sekaligus kesiapan masyarakat menghadapi dampak perubahan iklim. Menghemat energi dan memakai angkutan umum merupakan contoh upaya mengurangi emisi. Peringatan dini dan jalur evakuasi membantu warga menghadapi banjir, sementara pengelolaan air membantu menghadapi kekeringan.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-13.jpg" alt="Ilustrasi Penanganan Perubahan Iklim" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-14" aria-label="SDG 14 Ekosistem Lautan">
+        <article class="sdg-panel">
+          <div>
+            <h2>14. Ekosistem Lautan</h2>
+            <p>Laut menyediakan pangan dan mata pencaharian serta menjadi habitat berbagai jenis makhluk hidup. Tujuan ini mencakup pengurangan pencemaran, perlindungan terumbu karang, dan penangkapan ikan secara bertanggung jawab. Sampah yang dibuang ke sungai dapat terbawa ke laut, sehingga pengelolaan sampah di darat ikut melindungi ekosistem laut.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-14.jpg" alt="Ilustrasi Ekosistem Lautan" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-15" aria-label="SDG 15 Ekosistem Daratan">
+        <article class="sdg-panel">
+          <div>
+            <h2>15. Ekosistem Daratan</h2>
+            <p>Hutan dan ekosistem darat menjadi tempat hidup tumbuhan dan hewan serta membantu menjaga tanah dan sumber air. Tujuan ini mencakup perlindungan habitat, pemulihan lahan rusak, dan pelestarian keanekaragaman hayati. Contohnya, menanam kembali tumbuhan asli dapat membantu memulihkan habitat satwa.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-15.jpg" alt="Ilustrasi Ekosistem Daratan" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-16" aria-label="SDG 16 Perdamaian, Keadilan, dan Kelembagaan yang Tangguh">
+        <article class="sdg-panel">
+          <div>
+            <h2>16. Perdamaian, Keadilan, dan Kelembagaan yang Tangguh</h2>
+            <p>Masyarakat yang damai membutuhkan perlindungan dari kekerasan, akses terhadap keadilan, dan lembaga yang bertanggung jawab. Aturan yang jelas dan jalur pengaduan yang mudah diakses membantu orang mempertahankan haknya. Di sekolah, salah satu contohnya adalah menyediakan cara yang aman untuk melaporkan perundungan.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-16.jpg"
+            alt="Ilustrasi Perdamaian, Keadilan, dan Kelembagaan yang Tangguh" loading="lazy">
+        </article>
+      </div>
+
+      <div class="sdg-pilihan">
+        <input class="sdg-radio" type="radio" name="pilih-sdg"
+          id="pilih-sdg-17" aria-label="SDG 17 Kemitraan untuk Mencapai Tujuan">
+        <article class="sdg-panel">
+          <div>
+            <h2>17. Kemitraan untuk Mencapai Tujuan</h2>
+            <p>Pemerintah, sekolah, organisasi, masyarakat, dan dunia usaha dapat berbagi keahlian serta sumber daya untuk mencapai SDGs. Contohnya, sekolah, perpustakaan, dan relawan bisa menjalankan program membaca bersama agar lebih banyak murid mendapat akses ke buku dan pendampingan belajar.</p>
+          </div>
+          <img src="gambar-sdgs/sdg-17.jpg" alt="Ilustrasi Kemitraan untuk Mencapai Tujuan" loading="lazy">
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-salju" id="ajakan">
+    <p class="judul-footer"><strong>Pendidikan Memandu, Negara Ikut Maju</strong></p>
+    <p>Mari wujudkan pendidikan berkualitas agar setiap anak punya kesempatan belajar dan meraih cita-cita.</p>
+
+    <a id="snoopy-ke-atas" href="#top" aria-label="Kembali ke atas">
+      <img class="snoopy-diam" src="snoopy-footer.gif" alt="">
+      <img class="snoopy-loncat" src="snoopy-loncat.gif" alt="">
+    </a>
+  </footer>
+</body>
+<script>
+  (() => {
+    const bagianRoda = document.getElementById("17-tujuan-sdgs");
+    const gambarRoda = document.getElementById("sdg-gambar");
+
+    if (!bagianRoda || !gambarRoda) return;
+
+    const bingkaiRoda = gambarRoda.closest(".sdg-roda");
+    if (!bingkaiRoda) return;
+
+    // Koordinat setiap potongan pada gambar roda.
+    const batasPotongan = [
+      "52.25,22.24 52.25,4.44 52.88,4.28 58.56,4.92 64.08,6.50 64.24,6.82 58.08,23.04 57.45,23.35",
+      "61.98,25.14 61.98,24.35 67.19,10.68 68.29,8.29 73.34,10.68 78.70,14.65 78.55,15.29 66.87,28.00",
+      "88.96,28.03 73.81,35.66 73.02,35.18 70.02,31.05 81.54,18.18 82.17,17.86 86.12,22.31 89.27,27.24",
+      "75.93,39.24 90.76,31.76 92.50,34.94 94.39,43.53 93.13,43.84 77.51,45.28 76.56,44.96 75.14,39.87",
+      "77.24,49.93 77.71,49.45 94.59,47.86 95.22,51.20 94.91,55.49 94.28,59.15 93.49,60.10 77.08,55.33",
+      "75.48,59.47 77.06,59.47 92.36,63.92 92.84,64.71 91.57,68.21 87.95,74.88 87.00,75.04 73.43,64.71",
+      "70.95,68.01 84.52,78.34 84.83,78.98 79.94,84.22 76.00,87.24 75.21,86.61 67.32,73.73 66.53,71.82",
+      "57.62,76.33 62.67,74.27 70.40,86.51 71.98,89.68 69.14,91.27 61.09,94.13 60.62,93.66 57.78,78.56",
+      "47.39,77.41 53.23,77.41 53.70,79.16 56.54,94.74 52.76,95.53 47.55,95.53 44.08,94.90 44.39,92.67",
+      "43.11,76.56 43.11,77.99 40.27,93.09 39.64,94.36 35.54,93.25 29.07,90.39 28.44,89.59 37.59,74.65",
+      "29.71,68.35 33.82,72.17 33.03,74.08 25.14,86.95 24.51,87.59 19.46,83.61 15.67,79.48 15.83,78.84",
+      "23.47,59.52 24.58,59.68 26.95,64.61 13.69,75.10 12.59,75.42 10.22,71.60 7.38,65.09 8.17,63.97",
+      "22.80,49.41 22.95,55.29 7.97,59.74 6.07,60.06 5.13,55.29 4.81,48.94 6.23,47.66 22.17,49.09",
+      "24.68,40.04 23.26,44.97 7.33,43.70 5.43,43.38 6.38,37.66 8.59,31.62 10.32,31.78 24.05,38.61",
+      "18.47,17.62 29.67,29.86 29.99,31.45 26.99,35.42 24.15,34.31 11.37,27.80 12.32,24.93 15.47,20.64",
+      "21.76,14.94 26.81,10.80 31.39,8.42 32.34,8.58 38.33,24.15 38.49,25.27 33.76,27.97 32.49,26.86",
+      "42.20,23.02 36.21,7.29 36.52,6.33 43.78,4.59 47.72,4.59 48.20,6.18 48.20,20.64 47.57,22.07"
+    ];
+
+    const pilihan = batasPotongan.map((batas, indeks) => {
+      const nomor = String(indeks + 1).padStart(2, "0");
+      const input = bagianRoda.querySelector("#pilih-sdg-" + nomor);
+      const panel = input?.nextElementSibling;
+      return { nomor, batas, input, panel };
+    });
+
+    const panelHilang = pilihan.filter(
+      ({ panel }) => !panel?.classList.contains("sdg-panel")
+    );
+
+    if (panelHilang.length > 0) {
+      console.error(
+        "Panel SDG belum lengkap: " + panelHilang.map(({ nomor }) => nomor).join(", ")
+      );
+      return;
+    }
+
+    bagianRoda.classList.add("roda-sdg-js");
+
+    const gaya = document.createElement("style");
+    gaya.textContent = `
+      .roda-sdg-js.roda-sdgs > .sdg-roda {
+        position: relative;
+        align-self: center;
+        height: auto;
+        padding: 0;
+        border: 0;
+        aspect-ratio: auto;
+      }
+
+      .roda-sdg-js #sdg-gambar {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+      }
+
+      .roda-sdg-js .sdg-area-klik,
+      .roda-sdg-js .sdg-radio {
+        display: none !important;
+      }
+
+      .roda-sdg-js .sdg-lapisan-js {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .roda-sdg-js .sdg-zona-js {
+        fill: transparent;
+        pointer-events: all;
+        cursor: pointer;
+      }
+
+
+      .roda-sdg-js .sdg-zona-js[aria-pressed="true"] {
+        fill: rgb(255 255 255 / 18%);
+      }
+
+      .roda-sdg-js .sdg-zona-js:hover,
+      .roda-sdg-js .sdg-zona-js:focus-visible {
+        fill: rgb(255 255 255 / 30%);
+      }
+
+.roda-sdg-js .sdg-zona-js {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+}
+
+.roda-sdg-js .sdg-zona-js:hover {
+  fill: rgb(255 255 255 / 30%);
+}
+
+.roda-sdg-js .sdg-panel:not(.sdg-panel-aktif) {
+  display: none !important;
+}
+      .roda-sdg-js .sdg-panel:not(.sdg-panel-aktif) {
+        display: none !important;
+      }
+
+      .roda-sdg-js .sdg-panel.sdg-panel-aktif {
+        display: grid;
+      }
+
+      body.beranda > .salju-layar {
+        pointer-events: none;
+      }
+    `;
+    document.head.append(gaya);
+
+    const ruangSVG = "http://www.w3.org/2000/svg";
+    const lapisan = document.createElementNS(ruangSVG, "svg");
+    lapisan.classList.add("sdg-lapisan-js");
+    lapisan.setAttribute("viewBox", "0 0 100 100");
+    lapisan.setAttribute("preserveAspectRatio", "none");
+
+    function tampilkanSDG(pilihanAktif) {
+      for (const item of pilihan) {
+        const aktif = item === pilihanAktif;
+        item.input.checked = aktif;
+        item.panel.classList.toggle("sdg-panel-aktif", aktif);
+        item.zona.setAttribute("aria-pressed", String(aktif));
+      }
+    }
+
+    for (const item of pilihan) {
+      const zona = document.createElementNS(ruangSVG, "polygon");
+      zona.classList.add("sdg-zona-js");
+      zona.setAttribute("points", item.batas);
+      zona.setAttribute("role", "button");
+      zona.setAttribute("tabindex", "0");
+      zona.setAttribute("aria-pressed", "false");
+      zona.setAttribute("aria-label", item.input.getAttribute("aria-label") || "SDG " + item.nomor);
+
+      zona.addEventListener("click", () => tampilkanSDG(item));
+      zona.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          tampilkanSDG(item);
+        }
+      });
+
+      item.zona = zona;
+      lapisan.append(zona);
+    }
+
+    bingkaiRoda.append(lapisan);
+
+    const pilihanAwal = pilihan.find(({ input }) => input.checked);
+    if (pilihanAwal) tampilkanSDG(pilihanAwal);
+  })();
+</script>
+</html>
